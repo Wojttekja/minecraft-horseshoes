@@ -1,36 +1,24 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'java'
 }
 
-loom {
-	splitEnvironmentSourceSets()
-
-	mods {
-		"horseshoes" {
-			sourceSet sourceSets.main
-			sourceSet sourceSets.client
-		}
+repositories {
+	maven {
+		name = 'PaperMC'
+		url = 'https://repo.papermc.io/repository/maven-public/'
 	}
-}
-
-fabricApi {
-	configureTests {
-		createSourceSet = true
-		modId = 'horseshoes-test'
-	}
+	mavenCentral()
 }
 
 dependencies {
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	compileOnly "io.papermc.paper:paper-api:${project.paper_api_version}"
 }
 
 processResources {
 	def version = project.version
 	inputs.property "version", version
 
-	filesMatching("fabric.mod.json") {
+	filesMatching("plugin.yml") {
 		expand "version": version
 	}
 }
@@ -38,10 +26,4 @@ processResources {
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
 	it.options.encoding = 'UTF-8'
-}
-
-java {
-	withSourcesJar()
-	sourceCompatibility = JavaVersion.VERSION_25
-	targetCompatibility = JavaVersion.VERSION_25
 }

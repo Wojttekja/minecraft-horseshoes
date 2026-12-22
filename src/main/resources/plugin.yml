@@ -1,0 +1,14 @@
+name: Horseshoes
+version: "${version}"
+main: horseshoes.HorseshoesPlugin
+api-version: "26.4"
+description: Horseshoes that take every boots enchantment. Players need no mod.
+commands:
+  horseshoes:
+    description: Gives a pair of horseshoes.
+    usage: "/horseshoes <copper|iron|golden|diamond|netherite> [player]"
+    permission: horseshoes.give
+permissions:
+  horseshoes.give:
+    description: Allows /horseshoes
+    default: op

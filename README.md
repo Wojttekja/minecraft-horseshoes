@@ -1,7 +1,15 @@
-# Horseshoes (Podkowy)
+# Horseshoes (Podkowy) - plugin na Papera
 
-Mod do Minecrafta 26.4.1 (Fabric + Fabric API). Dodaje podkowy dla koni, osłów, mułów oraz koni szkieletów i zombie.
-W grze wieloosobowej mod musi być i na serwerze, i u każdego gracza.
+Wersja działająca tylko po stronie serwera, na Paper 26.4.1. Gracze wchodzą zwykłym klientem, bez modów i paczek zasobów.
+Wersja na Fabrica jest na branchu `main`.
+
+Podkowy to buty z podmienionym składnikiem `equippable`, który pozwala nosić je tylko koniom, osłom, mułom oraz koniom szkieletom i zombie.
+Dzięki temu gra sama obsługuje na nich wszystkie enchanty od butów, w tym Frost Walker.
+
+## Instalacja
+
+Wrzuć `horseshoes-paper-1.0.0.jar` do folderu `plugins` i zrestartuj serwer.
+Język nazw nowych podków (`pl` albo `en`) ustawisz w `plugins/Horseshoes/config.yml`.
 
 ## Crafting
 
@@ -17,19 +25,19 @@ Netherytowe: diamentowe podkowy + ulepszenie netherytowe + sztabka netherytu na 
 
 ## Używanie
 
-- Zakładanie: prawy przycisk na oswojonym dorosłym koniu, slot pod zbroją w ekwipunku konia albo dozownik.
-- Zdejmowanie: ekwipunek konia albo nożyce.
-- Podkowy mają pancerz, wytrzymałość i naprawę takie jak buty z tego samego materiału.
+- Zakładanie: prawy przycisk na oswojonym dorosłym koniu albo dozownik.
+- Zdejmowanie: nożyce.
+- Mending naprawia podkowy konia, na którym gracz siedzi, z doświadczenia, które zostało po naprawie rzeczy gracza.
+- `/horseshoes <copper|iron|golden|diamond|netherite> [gracz]` daje podkowy (uprawnienie `horseshoes.give`, domyślnie op).
 
-## Enchanty
+## Różnice względem moda na Fabrica
 
-Podkowy przyjmują dokładnie te enchanty, które przyjmują buty, i działają one na konia
-(np. Frost Walker zamraża wodę pod kopytami, a Soul Speed przyspiesza na piasku dusz).
-Mending naprawia podkowy konia, na którym gracz siedzi, z doświadczenia, które zostało po naprawie rzeczy gracza.
+Zwykły klient nie zna nowych przedmiotów, dlatego:
+
+- podkowy mają ikonę butów z danego materiału,
+- nie ma na nie slotu w ekwipunku konia,
+- nie widać ich na kopytach.
 
 ## Budowanie
 
-Wymaga JDK 25.
-
-- `gradlew build` buduje moda do `build/libs/` i uruchamia testy serwerowe
-- `gradlew runClientGameTest` uruchamia grę, przejeżdża koniem przez jezioro i robi zrzuty ekranu
+Wymaga JDK 25: `gradlew build`, wynik jest w `build/libs/`.
