@@ -1,0 +1,16 @@
+{
+	"providers": [
+		{
+			"type": "space",
+			"advances": { "\uE000": -1, "\uE001": -2, "\uE002": -4, "\uE003": -8, "\uE004": -16, "\uE005": -32, "\uE006": -64, "\uE007": -128 }
+		},
+		{ "type": "bitmap", "file": "horseshoes:gui/horse_panel.png", "height": 54, "ascent": -4, "chars": ["\uE010"] },
+		{ "type": "bitmap", "file": "minecraft:gui/sprites/container/horse/chest_slots.png", "height": 54, "ascent": -4, "chars": ["\uE011"] },
+		{ "type": "bitmap", "file": "minecraft:gui/sprites/container/slot.png", "height": 18, "ascent": -4, "chars": ["\uE020"] },
+		{ "type": "bitmap", "file": "minecraft:gui/sprites/container/slot.png", "height": 18, "ascent": -22, "chars": ["\uE021"] },
+		{ "type": "bitmap", "file": "minecraft:gui/sprites/container/slot.png", "height": 18, "ascent": -40, "chars": ["\uE022"] },
+		{ "type": "bitmap", "file": "minecraft:gui/sprites/container/slot/saddle.png", "height": 16, "ascent": -5, "chars": ["\uE030"] },
+		{ "type": "bitmap", "file": "minecraft:gui/sprites/container/slot/horse_armor.png", "height": 16, "ascent": -23, "chars": ["\uE031"] },
+		{ "type": "bitmap", "file": "horseshoes:gui/slot_horseshoes.png", "height": 16, "ascent": -41, "chars": ["\uE032"] }
+	]
+}

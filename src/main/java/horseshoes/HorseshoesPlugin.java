@@ -34,6 +34,9 @@ public final class HorseshoesPlugin extends JavaPlugin {
 		}
 
 		this.getServer().getPluginManager().registerEvents(new HorseshoesListener(this), this);
+		ResourcePack pack = new ResourcePack(this);
+		this.getServer().getPluginManager().registerEvents(pack, this);
+		this.getServer().getPluginManager().registerEvents(new HorseMenuListener(this, pack), this);
 	}
 
 	@Override

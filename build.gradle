@@ -1,5 +1,8 @@
+import java.security.MessageDigest
+
 plugins {
 	id 'java'
+	id 'io.papermc.paperweight.userdev' version '2.0.0-beta.24'
 }
 
 repositories {
@@ -11,15 +14,31 @@ repositories {
 }
 
 dependencies {
-	compileOnly "io.papermc.paper:paper-api:${project.paper_api_version}"
+	paperweight.paperDevBundle(project.paper_version)
+}
+
+def packFile = file("dist/horseshoes-pack-${project.pack_version}.zip")
+
+// Players download this file from GitHub, so it has to be committed and pushed.
+tasks.register('packZip', Zip) {
+	from 'resourcepack'
+	destinationDirectory = file('dist')
+	archiveFileName = packFile.name
+	preserveFileTimestamps = false
+	reproducibleFileOrder = true
 }
 
 processResources {
-	def version = project.version
-	inputs.property "version", version
+	dependsOn 'packZip'
+	inputs.file(packFile)
+	def pluginVersion = project.version
+	inputs.property('version', pluginVersion)
 
-	filesMatching("plugin.yml") {
-		expand "version": version
+	filesMatching('plugin.yml') {
+		expand(version: pluginVersion)
+	}
+	filesMatching('pack.properties') {
+		expand(pack: packFile.name, sha1: MessageDigest.getInstance('SHA-1').digest(packFile.bytes).encodeHex().toString())
 	}
 }
 

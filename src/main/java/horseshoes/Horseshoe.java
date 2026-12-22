@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Locale;
 
 import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.CustomModelData;
 import io.papermc.paper.datacomponent.item.Equippable;
 import io.papermc.paper.datacomponent.item.ItemLore;
 import io.papermc.paper.registry.RegistryKey;
@@ -86,6 +87,8 @@ public enum Horseshoe {
 				.canBeSheared(true)
 				.shearSound(Sound.ITEM_HORSE_ARMOR_UNEQUIP)
 		);
+		// The resource pack shows horseshoes for this value; without the pack the item keeps looking like boots.
+		stack.setData(DataComponentTypes.CUSTOM_MODEL_DATA, CustomModelData.customModelData().addString("horseshoes"));
 		stack.editPersistentDataContainer(data -> data.set(MARKER, PersistentDataType.BOOLEAN, true));
 		return stack;
 	}
