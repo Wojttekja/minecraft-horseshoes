@@ -1,0 +1,14 @@
+{
+	"schemaVersion": 1,
+	"id": "horseshoes-test",
+	"version": "1.0.0",
+	"name": "Horseshoes Tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": ["horseshoes.test.HorseshoesGameTest"],
+		"fabric-client-gametest": ["horseshoes.test.HorseshoesClientTest"]
+	},
+	"depends": {
+		"horseshoes": "*"
+	}
+}

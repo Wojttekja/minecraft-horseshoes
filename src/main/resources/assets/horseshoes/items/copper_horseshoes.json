@@ -1,0 +1,6 @@
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "horseshoes:item/copper_horseshoes"
+	}
+}
