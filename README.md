@@ -1,19 +1,18 @@
-# Horseshoes (Podkowy) - plugin na Papera
+# Horseshoes - Paper plugin
 
-Wersja działająca tylko po stronie serwera, na Paper 26.4.1. Gracze wchodzą zwykłym klientem, bez modów. Serwer sam proponuje im małą paczkę zasobów.
-Wersja na Fabrica jest na branchu `main`.
+A server-side version for Paper 26.4.1. Players join with a regular client and need no mods. The server offers them a small resource pack.
+The Fabric mod is on the `main` branch.
 
-Podkowy to buty z podmienionym składnikiem `equippable`, który pozwala nosić je tylko koniom, osłom, mułom oraz koniom szkieletom i zombie.
-Dzięki temu gra sama obsługuje na nich wszystkie enchanty od butów, w tym Frost Walker.
+Horseshoes are boots with a changed `equippable` component, which only lets horses, donkeys, mules, skeleton horses and zombie horses wear them.
+This way the game itself handles every boots enchantment on them, including Frost Walker.
 
-## Instalacja
+## Installation
 
-Wrzuć `horseshoes-paper-1.1.0.jar` do folderu `plugins` i zrestartuj serwer.
-Język nazw nowych podków (`pl` albo `en`) ustawisz w `plugins/Horseshoes/config.yml`.
+Put `horseshoes-paper-1.1.1.jar` in the `plugins` folder and restart the server.
 
 ## Crafting
 
-Miedź, żelazo, złoto lub diament (5 sztuk):
+Copper ingots, iron ingots, gold ingots or diamonds (5 of one kind):
 
 ```
 X . X
@@ -21,31 +20,31 @@ X . X
 . X .
 ```
 
-Netherytowe: diamentowe podkowy + ulepszenie netherytowe + sztabka netherytu na stole kowalskim.
+Netherite: diamond horseshoes + netherite upgrade template + netherite ingot in a smithing table.
 
-## Używanie
+## Usage
 
-- Zakładanie: prawy przycisk na oswojonym dorosłym koniu, slot w oknie konia albo dozownik.
-- Zdejmowanie: okno konia albo nożyce.
-- Mending naprawia podkowy konia, na którym gracz siedzi, z doświadczenia, które zostało po naprawie rzeczy gracza.
-- `/horseshoes <copper|iron|golden|diamond|netherite> [gracz]` daje podkowy (uprawnienie `horseshoes.give`, domyślnie op).
+- Put on: right-click a tamed adult horse, use the slot in the horse screen, or use a dispenser.
+- Take off: the horse screen or shears.
+- Mending repairs the horseshoes of the horse you are riding, using experience left over after repairing your own gear.
+- `/horseshoes <copper|iron|golden|diamond|netherite> [player]` gives horseshoes (permission `horseshoes.give`, op by default).
 
-## Okno konia i paczka zasobów
+## Horse screen and resource pack
 
-Zwykły klient ma okno konia zaszyte na stałe, dlatego plugin otwiera zamiast niego własne, ze slotem na podkowy.
-Sloty wskazują bezpośrednio na ekwipunek zwierzęcia, nic nie jest kopiowane.
+The horse screen is fixed in the regular client, so the plugin opens its own screen with a horseshoe slot instead.
+Its slots point directly at the animal's equipment; nothing is copied.
 
-Paczka dodaje ikony podków i wygląd okna. Kto ją odrzuci, widzi buty i zwykłą skrzynię, a wszystko działa tak samo.
-Można ją wyłączyć w `plugins/Horseshoes/config.yml` (`resource-pack.enabled`).
+The pack adds the horseshoe icons and the look of the screen. Players who decline it see boots and a plain chest screen, and everything still works.
+It can be turned off in `plugins/Horseshoes/config.yml` (`resource-pack.enabled`).
 
-Różnice względem moda na Fabrica: podkowy nie są widoczne na kopytach, a okno nie ma obracającego się podglądu konia.
+Differences from the Fabric mod: horseshoes are not visible on the hooves, and the screen has no rotating preview of the horse.
 
-## Budowanie
+## Building
 
-Wymaga JDK 25: `gradlew build`, wynik jest w `build/libs/`.
+Requires JDK 25: `gradlew build`, the result is in `build/libs/`.
 
-Gracze pobierają paczkę z `dist/` na branchu `paper` w tym repo, więc ten plik musi być wypchnięty na GitHuba.
-Po każdej zmianie w `resourcepack/` podnieś `pack_version` w `gradle.properties` i zostaw starą paczkę w `dist/`,
-bo starsze wersje pluginu dalej jej używają.
+Players download the pack from `dist/` on the `paper` branch of this repository, so that file has to be pushed to GitHub.
+After any change in `resourcepack/`, raise `pack_version` in `gradle.properties` and keep the old pack in `dist/`,
+because older versions of the plugin still use it.
 
-Okno korzysta z wewnętrznego kodu serwera. Jeśli nowa wersja Papera go zmieni, plugin wróci do zwykłego okna konia i napisze o tym w logu.
+The screen uses internal server code. If a new Paper version changes it, the plugin falls back to the regular horse screen and says so in the log.

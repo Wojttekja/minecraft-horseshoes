@@ -28,11 +28,11 @@ import org.jspecify.annotations.Nullable;
  * and the vanilla enchantment system treats them as boots, both in the enchanting table and on the horse.
  */
 public enum Horseshoe {
-	COPPER(Material.COPPER_BOOTS, Material.COPPER_INGOT, Sound.ITEM_ARMOR_EQUIP_COPPER, "Miedziane", "Copper"),
-	IRON(Material.IRON_BOOTS, Material.IRON_INGOT, Sound.ITEM_ARMOR_EQUIP_IRON, "Żelazne", "Iron"),
-	GOLDEN(Material.GOLDEN_BOOTS, Material.GOLD_INGOT, Sound.ITEM_ARMOR_EQUIP_GOLD, "Złote", "Golden"),
-	DIAMOND(Material.DIAMOND_BOOTS, Material.DIAMOND, Sound.ITEM_ARMOR_EQUIP_DIAMOND, "Diamentowe", "Diamond"),
-	NETHERITE(Material.NETHERITE_BOOTS, null, Sound.ITEM_ARMOR_EQUIP_NETHERITE, "Netherytowe", "Netherite");
+	COPPER(Material.COPPER_BOOTS, Material.COPPER_INGOT, Sound.ITEM_ARMOR_EQUIP_COPPER, "Copper"),
+	IRON(Material.IRON_BOOTS, Material.IRON_INGOT, Sound.ITEM_ARMOR_EQUIP_IRON, "Iron"),
+	GOLDEN(Material.GOLDEN_BOOTS, Material.GOLD_INGOT, Sound.ITEM_ARMOR_EQUIP_GOLD, "Golden"),
+	DIAMOND(Material.DIAMOND_BOOTS, Material.DIAMOND, Sound.ITEM_ARMOR_EQUIP_DIAMOND, "Diamond"),
+	NETHERITE(Material.NETHERITE_BOOTS, null, Sound.ITEM_ARMOR_EQUIP_NETHERITE, "Netherite");
 
 	private static final NamespacedKey MARKER = new NamespacedKey("horseshoes", "horseshoes");
 	private static final List<EntityType> WEARERS = List.of(
@@ -42,15 +42,13 @@ public enum Horseshoe {
 	private final Material boots;
 	private final @Nullable Material ingredient;
 	private final Sound equipSound;
-	private final String polish;
-	private final String english;
+	private final String displayName;
 
-	Horseshoe(final Material boots, final @Nullable Material ingredient, final Sound equipSound, final String polish, final String english) {
+	Horseshoe(final Material boots, final @Nullable Material ingredient, final Sound equipSound, final String displayName) {
 		this.boots = boots;
 		this.ingredient = ingredient;
 		this.equipSound = equipSound;
-		this.polish = polish;
-		this.english = english;
+		this.displayName = displayName;
 	}
 
 	public String id() {
@@ -62,19 +60,19 @@ public enum Horseshoe {
 		return this.ingredient;
 	}
 
-	public ItemStack create(final boolean inPolish) {
-		return this.applyTo(new ItemStack(this.boots), inPolish);
+	public ItemStack create() {
+		return this.applyTo(new ItemStack(this.boots));
 	}
 
 	/** Turns boots of this material into horseshoes, keeping enchantments, damage and custom names. */
-	public ItemStack applyTo(final ItemStack stack, final boolean inPolish) {
-		stack.setData(DataComponentTypes.ITEM_NAME, Component.text(inPolish ? this.polish + " podkowy" : this.english + " Horseshoes"));
+	public ItemStack applyTo(final ItemStack stack) {
+		stack.setData(DataComponentTypes.ITEM_NAME, Component.text(this.displayName + " Horseshoes"));
 		stack.setData(
 			DataComponentTypes.LORE,
 			ItemLore.lore(
 				List.of(
-					hint(inPolish ? "Załóż: prawy przycisk na oswojonym koniu" : "Put on: right-click a tamed horse"),
-					hint(inPolish ? "Zdejmij: nożyce" : "Take off: shears")
+					hint("Put on: right-click a tamed horse"),
+					hint("Take off: shears")
 				)
 			)
 		);

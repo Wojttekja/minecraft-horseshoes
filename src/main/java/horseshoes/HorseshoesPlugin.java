@@ -15,16 +15,14 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public final class HorseshoesPlugin extends JavaPlugin {
 	private final List<NamespacedKey> recipes = new ArrayList<>();
-	private boolean polish;
 
 	@Override
 	public void onEnable() {
 		this.saveDefaultConfig();
-		this.polish = !"en".equalsIgnoreCase(this.getConfig().getString("language"));
 		for (Horseshoe horseshoe : Horseshoe.values()) {
 			if (horseshoe.ingredient() != null) {
 				NamespacedKey key = new NamespacedKey(this, horseshoe.id() + "_horseshoes");
-				ShapedRecipe recipe = new ShapedRecipe(key, horseshoe.create(this.polish));
+				ShapedRecipe recipe = new ShapedRecipe(key, horseshoe.create());
 				recipe.shape("X X", "X X", " X ");
 				recipe.setIngredient('X', horseshoe.ingredient());
 				recipe.setCategory(CraftingBookCategory.EQUIPMENT);
@@ -44,10 +42,6 @@ public final class HorseshoesPlugin extends JavaPlugin {
 		this.recipes.forEach(this.getServer()::removeRecipe);
 	}
 
-	public boolean polish() {
-		return this.polish;
-	}
-
 	public List<NamespacedKey> recipes() {
 		return this.recipes;
 	}
@@ -61,7 +55,7 @@ public final class HorseshoesPlugin extends JavaPlugin {
 
 		for (Horseshoe horseshoe : Horseshoe.values()) {
 			if (horseshoe.id().equalsIgnoreCase(args[0])) {
-				target.give(horseshoe.create(this.polish));
+				target.give(horseshoe.create());
 				return true;
 			}
 		}

@@ -126,7 +126,7 @@ final class HorseshoesListener implements Listener {
 		if (horseshoe == null || result.hasData(DataComponentTypes.TRIM)) {
 			event.setResult(null);
 		} else {
-			event.setResult(horseshoe.applyTo(result, this.plugin.polish()));
+			event.setResult(horseshoe.applyTo(result));
 		}
 	}
 
@@ -149,7 +149,7 @@ final class HorseshoesListener implements Listener {
 
 		Horseshoe horseshoe = Horseshoe.ofBoots(result);
 		if (horseshoes > 0) {
-			event.getInventory().setResult(horseshoes == items && horseshoe != null ? horseshoe.applyTo(result, this.plugin.polish()) : null);
+			event.getInventory().setResult(horseshoes == items && horseshoe != null ? horseshoe.applyTo(result) : null);
 		}
 	}
 

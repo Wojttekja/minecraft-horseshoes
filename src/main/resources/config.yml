@@ -1,6 +1,3 @@
-# pl / en - language of the names of newly made horseshoes
-language: pl
-
 resource-pack:
   # Offers players a small pack with horseshoe icons and the look of the horse screen.
   # Players who decline it see boots and a plain chest screen; everything still works.

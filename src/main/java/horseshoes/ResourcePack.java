@@ -42,7 +42,7 @@ final class ResourcePack implements Listener {
 		this.enabled = plugin.getConfig().getBoolean("resource-pack.enabled", true);
 		this.request = ResourcePackRequest.resourcePackRequest()
 			.packs(ResourcePackInfo.resourcePackInfo(ID, URI.create(url.isBlank() ? pack.getProperty("url") : url), pack.getProperty("sha1")))
-			.prompt(Component.text(plugin.polish() ? "Ikony podków i okno konia" : "Horseshoe icons and the horse screen"))
+			.prompt(Component.text("Horseshoe icons and the horse screen"))
 			.required(false)
 			.build();
 	}
