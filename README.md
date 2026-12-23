@@ -25,6 +25,8 @@ Netherite: diamond horseshoes + netherite upgrade template + netherite ingot in 
 
 Horseshoes accept exactly the enchantments that boots accept, and the enchantments work for the horse
 (for example, Frost Walker freezes water under its hooves and Soul Speed makes it faster on soul sand).
+Frost Walker is also available in the enchanting table, for both boots and horseshoes, from about level 10 (Frost Walker II from about level 20).
+Frost Walker and Depth Strider can be combined on the same boots or horseshoes.
 Mending repairs the horseshoes of the horse you are riding, using experience left over after repairing your own gear.
 
 ## Building

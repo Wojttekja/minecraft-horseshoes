@@ -1,5 +1,7 @@
 package horseshoes.test;
 
+import java.util.List;
+
 import horseshoes.HorseshoeSlot;
 import horseshoes.Horseshoes;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -11,6 +13,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.EnchantmentTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.EntityType;
@@ -20,11 +24,15 @@ import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AnvilMenu;
+import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.HorseInventoryMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
@@ -77,7 +85,7 @@ public final class HorseshoesGameTest {
 
 	@GameTest
 	public void playerCanShoeEveryKindOfHorse(final GameTestHelper helper) {
-		for (EntityType<? extends AbstractHorse> type : java.util.List.of(
+		for (EntityType<? extends AbstractHorse> type : List.of(
 			EntityTypes.HORSE, EntityTypes.DONKEY, EntityTypes.MULE, EntityTypes.SKELETON_HORSE, EntityTypes.ZOMBIE_HORSE
 		)) {
 			AbstractHorse horse = horse(helper, type);
@@ -94,7 +102,7 @@ public final class HorseshoesGameTest {
 
 	@GameTest
 	public void rejectsWildHorsesFoalsAndBoots(final GameTestHelper helper) {
-		for (EntityType<? extends AbstractHorse> type : java.util.List.of(EntityTypes.HORSE, EntityTypes.DONKEY)) {
+		for (EntityType<? extends AbstractHorse> type : List.of(EntityTypes.HORSE, EntityTypes.DONKEY)) {
 			AbstractHorse horse = horse(helper, type);
 			Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 			horse.setTamed(false);
@@ -259,6 +267,50 @@ public final class HorseshoesGameTest {
 			helper.assertTrue(
 				helper.getLevel().getServer().getAdvancements().get(Horseshoes.id("recipes/combat/" + name)) != null, "Missing recipe advancement " + id
 			);
+		}
+
+		helper.succeed();
+	}
+
+	@GameTest
+	public void enchantingTableGivesFrostWalkerAtMediumLevels(final GameTestHelper helper) {
+		var enchantments = helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+		var table = enchantments.getOrThrow(EnchantmentTags.IN_ENCHANTING_TABLE);
+		Holder<Enchantment> frostWalker = enchantments.getOrThrow(Enchantments.FROST_WALKER);
+		RandomSource random = RandomSource.create(42L);
+		int rolls = 5000;
+		for (Item item : List.of(Items.IRON_BOOTS, Items.DIAMOND_BOOTS, Horseshoes.IRON, Horseshoes.DIAMOND)) {
+			for (int cost : new int[] {5, 10, 15, 20, 25, 30}) {
+				int[] found = new int[3];
+				for (int i = 0; i < rolls; i++) {
+					for (EnchantmentInstance result : EnchantmentHelper.selectEnchantment(random, new ItemStack(item), cost, table.stream())) {
+						if (result.enchantment().equals(frostWalker)) {
+							found[result.level()]++;
+						}
+					}
+				}
+
+				System.out.printf("FROST %s cost=%d I=%.1f%% II=%.1f%%%n", item, cost, found[1] * 100.0 / rolls, found[2] * 100.0 / rolls);
+				helper.assertTrue(cost < 15 || found[1] + found[2] > 0, "No Frost Walker for " + item + " at level " + cost);
+			}
+		}
+
+		helper.succeed();
+	}
+
+	@GameTest
+	public void anvilCombinesFrostWalkerWithDepthStrider(final GameTestHelper helper) {
+		var enchantments = helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+		Holder<Enchantment> frostWalker = enchantments.getOrThrow(Enchantments.FROST_WALKER);
+		Holder<Enchantment> depthStrider = enchantments.getOrThrow(Enchantments.DEPTH_STRIDER);
+		for (Item item : List.of(Items.DIAMOND_BOOTS, Horseshoes.DIAMOND)) {
+			Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+			AnvilMenu anvil = new AnvilMenu(1, player.getInventory(), ContainerLevelAccess.create(helper.getLevel(), helper.absolutePos(CENTER)));
+			anvil.getSlot(0).set(enchanted(helper, item, Enchantments.FROST_WALKER, 2));
+			anvil.getSlot(1).set(EnchantmentHelper.createBook(new EnchantmentInstance(depthStrider, 3)));
+			ItemStack result = anvil.getSlot(2).getItem();
+			helper.assertValueEqual(EnchantmentHelper.getItemEnchantmentLevel(frostWalker, result), 2, "Frost Walker on " + item);
+			helper.assertValueEqual(EnchantmentHelper.getItemEnchantmentLevel(depthStrider, result), 3, "Depth Strider on " + item);
 		}
 
 		helper.succeed();
