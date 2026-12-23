@@ -1,11 +1,11 @@
-# Horseshoes (Podkowy)
+# Horseshoes
 
-Mod do Minecrafta 26.4.1 (Fabric + Fabric API). Dodaje podkowy dla koni, osłów, mułów oraz koni szkieletów i zombie.
-W grze wieloosobowej mod musi być i na serwerze, i u każdego gracza.
+A Minecraft 26.4.1 mod (Fabric + Fabric API). Adds horseshoes for horses, donkeys, mules, skeleton horses and zombie horses.
+In multiplayer, the mod is needed on the server and on every player's client.
 
 ## Crafting
 
-Miedź, żelazo, złoto lub diament (5 sztuk):
+Copper ingots, iron ingots, gold ingots or diamonds (5 of one kind):
 
 ```
 X . X
@@ -13,23 +13,23 @@ X . X
 . X .
 ```
 
-Netherytowe: diamentowe podkowy + ulepszenie netherytowe + sztabka netherytu na stole kowalskim.
+Netherite: diamond horseshoes + netherite upgrade template + netherite ingot in a smithing table.
 
-## Używanie
+## Usage
 
-- Zakładanie: prawy przycisk na oswojonym dorosłym koniu, slot pod zbroją w ekwipunku konia albo dozownik.
-- Zdejmowanie: ekwipunek konia albo nożyce.
-- Podkowy mają pancerz, wytrzymałość i naprawę takie jak buty z tego samego materiału.
+- Put on: right-click a tamed adult horse, use the slot below the armor in the horse's inventory, or use a dispenser.
+- Take off: the horse's inventory or shears.
+- Horseshoes have the same armor, durability and repair material as boots of the same material.
 
-## Enchanty
+## Enchantments
 
-Podkowy przyjmują dokładnie te enchanty, które przyjmują buty, i działają one na konia
-(np. Frost Walker zamraża wodę pod kopytami, a Soul Speed przyspiesza na piasku dusz).
-Mending naprawia podkowy konia, na którym gracz siedzi, z doświadczenia, które zostało po naprawie rzeczy gracza.
+Horseshoes accept exactly the enchantments that boots accept, and the enchantments work for the horse
+(for example, Frost Walker freezes water under its hooves and Soul Speed makes it faster on soul sand).
+Mending repairs the horseshoes of the horse you are riding, using experience left over after repairing your own gear.
 
-## Budowanie
+## Building
 
-Wymaga JDK 25.
+Requires JDK 25.
 
-- `gradlew build` buduje moda do `build/libs/` i uruchamia testy serwerowe
-- `gradlew runClientGameTest` uruchamia grę, przejeżdża koniem przez jezioro i robi zrzuty ekranu
+- `gradlew build` builds the mod into `build/libs/` and runs the server tests
+- `gradlew runClientGameTest` starts the game, rides a horse across a lake and takes screenshots
